@@ -96,7 +96,7 @@
     "minimist-options": "^4.1.0",
     "moment": "^2.31.0",
     "reflect-metadata": "^0.2.2",
-    "sax": "^1.6.1",
+    "sax": "^2.0.0",
     "tsyringe": "^4.10.0",
     "winston": "^3.19.0",
     "word-wrap": "^1.2.5",
