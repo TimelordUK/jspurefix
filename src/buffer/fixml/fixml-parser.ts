@@ -38,7 +38,8 @@ export class FiXmlParser extends MsgParser {
     const description = config.description
     const me = description?.application?.name
     this.logger = config.logFactory.logger(`${me}:FiXmlParser`, { component: 'FixmlParser', app: me })
-    this.saxStream = require('sax').createStream(true, {})
+    // an http session feeds many documents through the one stream
+    this.saxStream = new SAXStream(true, { multipleDocuments: true })
     this.locations = new Tags(maxMessageLocations)
     this.logger.info('subscribe to stream')
     this.subscribe()

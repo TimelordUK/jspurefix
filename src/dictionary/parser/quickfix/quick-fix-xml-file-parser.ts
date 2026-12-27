@@ -1,5 +1,6 @@
 import { SAXParser } from 'sax'
-import { IDictDoneCb, SAXStream } from '../../dict-primitive'
+import { IDictDoneCb } from '../../dict-primitive'
+import { SAXStream } from '../../sax-stream'
 import { FixDefinitions, MessageDefinition } from '../../definition'
 import { FieldDefinitionParser } from './field-definition-parser'
 import { FieldSetParser } from './field-set-parser'
@@ -26,7 +27,7 @@ export class QuickFixXmlFileParser extends FixParser {
 
   private static subscribe (progress: ParseProgress, saxStream: SAXStream, done: IDictDoneCb): void {
     let parser: NodeParser | null
-    const saxParser: SAXParser = saxStream._parser
+    const saxParser: SAXParser = saxStream.parser
 
     saxStream.on('error', (e: Error) => {
       done(e, null)
@@ -186,7 +187,7 @@ export class QuickFixXmlFileParser extends FixParser {
   private async onePass (): Promise<FixDefinitions | undefined | null> {
     const duplex = this.make()
     const pass = duplex.readable
-    const saxStream: SAXStream = require('sax').createStream(true, {})
+    const saxStream = new SAXStream()
     pass.pipe(saxStream)
     return await this.singlePass(this.state, saxStream)
   }
