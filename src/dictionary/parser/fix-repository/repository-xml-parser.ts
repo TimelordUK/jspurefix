@@ -2,7 +2,8 @@ import * as fs from 'fs'
 import * as path from 'path'
 import { SAXParser } from 'sax'
 import { promisify } from 'util'
-import { IDictDoneCb, SAXStream } from '../../dict-primitive'
+import { IDictDoneCb } from '../../dict-primitive'
+import { SAXStream } from '../../sax-stream'
 import { FixDefinitions } from '../../definition'
 import { AbbreviationsParser } from './abbreviations-parser'
 import { BaseParser } from './base-parser'
@@ -32,7 +33,7 @@ export class RepositoryXmlParser extends FixParser {
   private static subscribe (instance: RepositoryXmlParser, saxStream: SAXStream, done: IDictDoneCb): void {
     let parser: BaseParser | null
     let pending: string | null
-    const saxParser: SAXParser = saxStream._parser
+    const saxParser: SAXParser = saxStream.parser
 
     saxStream.on('error', (e: Error) => {
       done(e, null)
@@ -171,7 +172,7 @@ export class RepositoryXmlParser extends FixParser {
     const fullFileName = path.join(this.rootPath, fileName)
     const pass: fs.ReadStream = fs.createReadStream(fullFileName)
     logger.info(`reading ${fullFileName}`)
-    const saxStream: SAXStream = require('sax').createStream(true, {})
+    const saxStream = new SAXStream()
     pass.pipe(saxStream)
     await this.singlePass(this, saxStream)
   }

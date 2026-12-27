@@ -1,6 +1,6 @@
 import { FixDefinitions } from '../../definition'
 import { ILooseObject } from '../../../collections/collection'
-import { SAXStream } from '../../dict-primitive'
+import { SAXStream } from '../../sax-stream'
 import * as fs from 'fs'
 import { SAXParser } from 'sax'
 import { ISaxNode } from '../../sax-node'
@@ -16,8 +16,8 @@ export abstract class XsdParser {
   public async parse (file: string): Promise<FixDefinitions> {
     return await new Promise<FixDefinitions>((resolve, reject) => {
       const pass: fs.ReadStream = fs.createReadStream(file)
-      const saxStream: SAXStream = require('sax').createStream(true, {})
-      const saxParser: SAXParser = saxStream._parser
+      const saxStream = new SAXStream()
+      const saxParser: SAXParser = saxStream.parser
       saxStream.on('opentag', (node) => {
         this.open(saxParser.line, node)
       })

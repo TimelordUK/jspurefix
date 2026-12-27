@@ -1,4 +1,5 @@
 export * from './dict-primitive'
+export * from './sax-stream'
 export * from './field-enum'
 export * from './contained/fields-dispatch'
 export * from './fix-parser'

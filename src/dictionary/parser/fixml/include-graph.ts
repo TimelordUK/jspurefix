@@ -1,4 +1,4 @@
-import { SAXStream } from '../../dict-primitive'
+import { SAXStream } from '../../sax-stream'
 import { INumericKeyed } from '../../../collections/collection'
 import * as path from 'path'
 import * as fs from 'fs'
@@ -100,7 +100,7 @@ export class IncludeGraph {
     return await new Promise<string[]>((resolve, reject) => {
       const includes: string[] = []
       const pass: fs.ReadStream = fs.createReadStream(path.join(this.root, file))
-      const saxStream: SAXStream = require('sax').createStream(true, {})
+      const saxStream = new SAXStream()
       saxStream.on('opentag', (node) => {
         const saxNode: ISaxNode = node
         switch (saxNode.name) {

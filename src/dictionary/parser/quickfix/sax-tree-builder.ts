@@ -1,4 +1,5 @@
 import { XDocument, XElement } from './x-element'
+import { SAXStream } from '../../sax-stream'
 
 /**
  * Builds an in-memory XElement tree from XML using a single SAX pass.
@@ -61,8 +62,7 @@ export class SaxTreeBuilder {
    */
   static async parseStream (readable: NodeJS.ReadableStream): Promise<XDocument> {
     return await new Promise<XDocument>((resolve, reject) => {
-      const sax = require('sax')
-      const saxStream = sax.createStream(true, {})
+      const saxStream = new SAXStream()
       const stack: XElement[] = []
       let root: XElement | null = null
       let lastWasSelfClosing = false
@@ -72,7 +72,7 @@ export class SaxTreeBuilder {
           name: node.name,
           attributes: { ...node.attributes },
           children: [],
-          line: saxStream._parser.line + 1
+          line: saxStream.parser.line + 1
         }
 
         if (stack.length > 0) {
@@ -98,7 +98,7 @@ export class SaxTreeBuilder {
         reject(new Error(`XML parse error: ${err.message}`))
       })
 
-      saxStream.on('end', () => {
+      saxStream.on('ready', () => {
         if (!root) {
           reject(new Error('empty XML document'))
         } else {
