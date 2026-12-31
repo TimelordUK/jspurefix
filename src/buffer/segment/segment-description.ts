@@ -1,6 +1,6 @@
 import { INumericKeyed } from '../../collections/collection'
 import { ContainedField, IContainedSet } from '../../dictionary/contained'
-import { GroupFieldDefinition } from '../../dictionary/definition'
+import { GroupFieldDefinition } from '../../dictionary/definition/'
 import { SegmentType } from './segment-type'
 import { SegmentView } from './segment-view'
 import { ElasticBuffer } from '../elastic-buffer'

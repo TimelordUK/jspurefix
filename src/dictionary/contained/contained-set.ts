@@ -1,6 +1,6 @@
 import { ContainedSimpleField } from './contained-simple-field'
 import { ContainedField } from './contained-field'
-import { INumericKeyed } from '../../collections/collection'
+import { INumericKeyed } from '../../collections'
 import { ContainedSetType } from '../contained-set-type'
 
 export interface IContainedSet {
