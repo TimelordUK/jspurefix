@@ -3,10 +3,10 @@ import { FixAcceptor } from '../fix-acceptor'
 import { TcpAcceptor } from './tcp-acceptor'
 import { MsgTransport } from '../factory'
 import { inject, injectable } from 'tsyringe'
-import { FixSession } from '../session/fix-session'
+import { FixSession } from '../session'
 import { DITokens } from '../../runtime/di-tokens'
 import { FixEntity } from '../fix-entity'
-import { ISessionRegistry, SessionRegistry } from '../session/session-registry'
+import { ISessionRegistry, SessionRegistry } from '../session'
 
 @injectable()
 export class TcpAcceptorListener extends FixEntity {
