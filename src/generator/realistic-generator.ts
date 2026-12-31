@@ -5,8 +5,8 @@ import {
   ContainedGroupField,
   ContainedSimpleField,
   IContainedSet
-} from '../dictionary/contained'
-import { FixDefinitions, MessageDefinition } from '../dictionary/definition'
+} from '../dictionary'
+import { FixDefinitions, MessageDefinition } from '../dictionary'
 import { TagType } from '../buffer/tag/tag-type'
 import { Rng } from './rng'
 import { MarketContext } from './market-context'

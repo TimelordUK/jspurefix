@@ -11,13 +11,13 @@ import {
 import { ISessionMsgFactory, MsgTransmitter, ISessionDescription } from '../transport'
 import { AsciiMsgTransmitter } from '../transport/ascii/ascii-msg-transmitter'
 import { FixmlMsgTransmitter } from '../transport/fixml/fixml-msg-transmitter'
-import { FixmlSessionMsgFactory } from '../transport/fixml'
-import { AsciiSessionMsgFactory } from '../transport/ascii'
+import { FixmlSessionMsgFactory } from '../transport'
+import { AsciiSessionMsgFactory } from '../transport'
 import { ElasticBuffer, MsgEncoder, MsgParser } from '../buffer'
 import { AsciiParser, AsciiParserState, AsciiSegmentParser } from '../buffer/ascii'
 import { FixmlEncoder, FiXmlParser } from '../buffer/fixml'
-import { FixEntity } from '../transport/fix-entity'
-import type { IHttpAdapter } from '../transport/http/http-adapter'
+import { FixEntity } from '../transport'
+import type { IHttpAdapter } from '../transport'
 
 /**
  * The http transport pulls in express.  Only a fixml session registers it, so resolve

@@ -1,5 +1,5 @@
-import { ILooseObject } from '../collections/collection'
-import { FixDefinitions } from '../dictionary/definition'
+import { ILooseObject } from '../collections'
+import { FixDefinitions } from '../dictionary'
 import { FragmentSafety, IFragmentSafetyFinding, describeFinding } from '../dictionary/fragment-safety'
 import { Layout, tokenise } from './layout'
 import { IScatterPlan, Scatterer } from './scatter'
