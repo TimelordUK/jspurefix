@@ -10,14 +10,14 @@
  *
  * Equivalent to the C# IndexVisitor + ContainedFieldSet.Index() pair.
  */
-import { ContainedFieldSet } from '../../contained/contained-field-set'
-import { ContainedField } from '../../contained/contained-field'
-import { ContainedFieldType } from '../../contained/contained-field-type'
-import { ContainedGroupField } from '../../contained/contained-group-field'
-import { ContainedComponentField } from '../../contained/contained-component-field'
-import { ContainedSetBuilder } from '../../contained/contained-set-builder'
-import { FixDefinitions } from '../../definition/fix-definitions'
-import { IContainedSet } from '../../contained/contained-set'
+import { ContainedFieldSet } from '../../contained'
+import { ContainedField } from '../../contained'
+import { ContainedFieldType } from '../../contained'
+import { ContainedGroupField } from '../../contained'
+import { ContainedComponentField } from '../../contained'
+import { ContainedSetBuilder } from '../../contained'
+import { FixDefinitions } from '../../definition'
+import { IContainedSet } from '../../contained'
 
 export class IndexVisitor {
   private readonly visited = new Set<IContainedSet>()
