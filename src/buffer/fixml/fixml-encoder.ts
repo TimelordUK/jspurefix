@@ -6,12 +6,12 @@ import {
   ContainedComponentField,
   ContainedSimpleField,
   FieldsDispatch
-} from '../../dictionary/contained'
+} from '../../dictionary'
 import { AsciiChars } from '../ascii'
 import { MsgEncoder } from '../msg-encoder'
 import { ElasticBuffer } from '../elastic-buffer'
 import moment = require('moment')
-import { FixDefinitions } from '../../dictionary/definition'
+import { FixDefinitions } from '../../dictionary'
 import { TagType } from '../tag/tag-type'
 import { IPopulatedAttributes } from './populated-attributes'
 import { inject, injectable } from 'tsyringe'

@@ -1,21 +1,21 @@
 import { MsgView } from '../../buffer'
 import { MsgTag, MsgType, SessionRejectReason } from '../../types'
 import { IJsFixConfig } from '../../config'
-import { FixSession } from '../session/fix-session'
+import { FixSession } from '../session'
 import {
   FixMsgAsciiStoreResend, FixMsgMemoryStore, FixMsgStoreRecord,
   IFixMsgStore, IFixMsgStoreRecord,
   IFixSessionStore, IFixSessionStoreFactory,
   MemorySessionStore, MemorySessionStoreFactory, FileSessionStoreFactory, SessionId
 } from '../../store'
-import { asMutable } from '../session/clone-session-description'
+import { asMutable } from '../session'
 import { SessionState } from '../tcp'
 import { TickAction } from '../tick-action'
 import { IMsgApplication } from '../msg-application'
-import { SegmentType } from '../../buffer/segment/segment-type'
-import { SessionSequenceCoordinator } from '../session/session-sequence-coordinator'
-import { DefaultFixClock } from '../session/fix-clock'
-import { ResendActionType } from '../session/resend-request-manager'
+import { SegmentType } from '../../buffer'
+import { SessionSequenceCoordinator } from '../session'
+import { DefaultFixClock } from '../session'
+import { ResendActionType } from '../session'
 import { AsciiMsgTransmitter } from './ascii-msg-transmitter'
 import { MsgTransport } from '../factory'
 import { ILooseObject } from '../../collections/collection'
