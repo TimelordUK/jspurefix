@@ -8,13 +8,13 @@ import {
   IContainedSet,
   ContainedGroupField,
   ContainedSimpleField
-} from '../dictionary/contained'
+} from '../dictionary'
 import { SetReduce } from '../dictionary'
 import { ILooseObject } from '../collections/collection'
 import { ElasticBuffer } from './elastic-buffer'
-import { FixDefinitions, GroupFieldDefinition, SimpleFieldDefinition } from '../dictionary/definition'
-import { ITypeDispatcher } from '../dictionary/type-dispatcher'
-import { ContainedSetType } from '../dictionary/contained-set-type'
+import { FixDefinitions, GroupFieldDefinition, SimpleFieldDefinition } from '../dictionary'
+import { ITypeDispatcher } from '../dictionary'
+import { ContainedSetType } from '../dictionary'
 
 export abstract class MsgView {
   protected sortedTagPosForwards: TagPos[]
