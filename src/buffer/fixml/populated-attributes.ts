@@ -1,4 +1,4 @@
-import { ContainedSimpleField } from '../../dictionary/contained'
+import { ContainedSimpleField } from '../../dictionary'
 
 export interface IPopulatedAttributes {
   fields: ContainedSimpleField[]

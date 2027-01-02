@@ -1,4 +1,4 @@
-import { FixDefinitions, SimpleFieldDefinition } from '../../dictionary/definition'
+import { FixDefinitions, SimpleFieldDefinition } from '../../dictionary'
 import { SegmentDescription } from '../segment/segment-description'
 import { Structure } from '../structure'
 import { MsgView } from '../msg-view'

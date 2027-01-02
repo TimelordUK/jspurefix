@@ -1,12 +1,12 @@
 import { MsgParser } from '../msg-parser'
 import { Tags } from '../tag/tags'
 import { SAXStream } from '../../dictionary'
-import { FixDefinitions, MessageDefinition } from '../../dictionary/definition'
 import {
   ContainedField, ContainedComponentField,
   ContainedFieldType, ContainedGroupField,
-  ContainedSimpleField, IContainedSet
-} from '../../dictionary/contained'
+  ContainedSimpleField, IContainedSet,
+  FixDefinitions, MessageDefinition
+} from '../../dictionary'
 import { SegmentDescription } from '../segment/segment-description'
 import { IJsFixConfig, IJsFixLogger } from '../../config'
 import { MsgView } from '../msg-view'

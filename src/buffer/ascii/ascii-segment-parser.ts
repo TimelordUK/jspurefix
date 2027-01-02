@@ -2,15 +2,13 @@ import { SegmentDescription } from '../segment/segment-description'
 import { Structure } from '../structure'
 import { Tags } from '../tag/tags'
 import {
-  FixDefinitions,
-  MessageDefinition
-} from '../../dictionary/definition'
-import {
   ContainedComponentField,
   ContainedGroupField,
   ContainedSimpleField,
-  ContainedFieldType
-} from '../../dictionary/contained'
+  ContainedFieldType,
+  FixDefinitions,
+  MessageDefinition
+} from '../../dictionary'
 import { inject, injectable } from 'tsyringe'
 import { DITokens } from '../../runtime/di-tokens'
 import { SegmentType } from '../segment/segment-type'
